@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="Convierte archivos Excel, CSV y texto a Parquet directamente en tu navegador.">
+    <title>Parquet Studio — conversor de archivos</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Parquet Studio, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 8.5 16 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M7 15.5 16 20l9-4.5M7 22.5 16 27l9-4.5M7 8.5v14M16 13v14m9-18.5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>parquet<span class="brand-light">studio</span></span>
+      </a>
+      <div class="topbar-note"><span class="privacy-dot"></span> Procesamiento privado en tu navegador</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CONVERSOR DE ARCHIVOS</div>
+        <h1 id="page-title">Tus datos, en su <span>mejor formato.</span></h1>
+        <p class="intro-copy">Transforma archivos Excel, CSV o texto a Parquet en segundos. Sin cuentas, sin cargas a servidores, sin complicaciones.</p>
+      </section>
+
+      <section class="workspace" aria-label="Conversión de archivos">
+        <div class="workspace-heading">
+          <div>
+            <span class="step-label">01 <span class="step-rule"></span> ARCHIVO DE ORIGEN</span>
+            <h2>Empieza con un archivo</h2>
+          </div>
+          <span class="format-pill"><span class="format-pill-dot"></span> SALIDA .PARQUET</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0" role="button" aria-describedby="file-help">
+          <input id="file-input" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra tu archivo aquí</span>
+          <span class="dropzone-subtitle">o <span class="browse-link">explora tus archivos</span></span>
+          <span class="file-types" id="file-help">XLSX · XLS · CSV · TSV · TXT <span>·</span> hasta 100 MB</span>
+        </label>
+
+        <div class="file-card" id="file-card" hidden>
+          <span class="file-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 3.75h7l4 4v12.5h-11V3.75Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M13.5 3.75v4h4M9 12h6m-6 3.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="file-details">
+            <span class="file-name" id="file-name"></span>
+            <span class="file-meta" id="file-meta"></span>
+          </span>
+          <button class="remove-file" id="remove-file" type="button" aria-label="Quitar archivo">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="preview" id="preview" hidden>
+          <div class="preview-heading">
+            <div>
+              <span class="step-label">VISTA PREVIA</span>
+              <h3 id="preview-title">Datos detectados</h3>
+            </div>
+            <span class="row-count" id="row-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="preview-table"></table>
+          </div>
+          <p class="preview-note" id="preview-note"></p>
+        </div>
+
+        <div class="actions">
+          <p class="status" id="status" role="status" aria-live="polite">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 6.25v4m0 3.5h.01M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span id="status-text">Tus archivos nunca salen de tu dispositivo.</span>
+          </p>
+          <button class="convert-button" id="convert-button" type="button" disabled>
+            <span id="button-label">Convertir a Parquet</span>
+            <svg id="button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.5-4.5M15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="spinner" id="spinner" hidden></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Ventajas">
+        <div class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5.5 6v5.5c0 4.2 2.7 7.2 6.5 9 3.8-1.8 6.5-4.8 6.5-9V6L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span><strong>Privado por diseño</strong><small>Todo ocurre localmente en tu navegador.</small></span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2.75 5.75 13h5.5l-.75 8.25L18.25 11h-5.5l.75-8.25Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span><strong>Rápido y sencillo</strong><small>Convierte y descarga en unos pocos clics.</small></span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v13H5v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 10h14M10 5.5v13m4-8.5v8.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 7.75h.01m2 0h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong>Formato eficiente</strong><small>Parquet, listo para tus herramientas de datos.</small></span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Hecho para trabajar mejor con tus datos.</span>
+      <span>Los archivos permanecen en tu dispositivo.</span>
+    </footer>
+  </body>
+</html>
